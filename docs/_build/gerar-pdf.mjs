@@ -25,9 +25,9 @@ const documentos = [
   ['00', 'README.md', '00-Indice.pdf', 'Índice'],
   ['01', '01-visao-e-escopo.md', '01-Visao-e-Escopo.pdf', 'Visão e escopo'],
   ['02', '02-requisitos.md', '02-Requisitos.pdf', 'Requisitos'],
-  ['03', '03-casos-de-uso.md', '03-Casos-de-Uso.pdf', 'Casos de uso e histórias'],
+  ['03', '03-casos-de-uso.md', '03-Casos-de-Uso.pdf', 'Casos de uso'],
   ['04', '04-modelagem.md', '04-Modelagem.pdf', 'Modelagem'],
-  ['05', '05-arquitetura.md', '05-Arquitetura.pdf', 'Arquitetura e decisões'],
+  ['05', '05-arquitetura.md', '05-Arquitetura.pdf', 'Arquitetura'],
   ['06', '06-api-e-seguranca.md', '06-API-e-Seguranca.pdf', 'API e segurança'],
   ['07', '07-testes.md', '07-Testes.pdf', 'Testes'],
   ['08', '08-demo-limitacoes-e-roadmap.md', '08-Demo-Limitacoes-e-Roadmap.pdf', 'Demo, limitações e roadmap']
@@ -197,7 +197,7 @@ if (gerarCompleto) {
     <h1>Ampara</h1>
     <p>Sistema de gestão e adoção animal</p>
     <p>ONG Patas do Bem</p>
-    <div class="meta">Versão 1.0 · 24/11/2026<br>.NET 10 · PostgreSQL · Angular 22</div>
+    <div class="meta">Versão 1.1 · 01/12/2026<br>.NET 10 · PostgreSQL · Angular 22</div>
   </div>`;
 
   gerarPdf('completo', 'Ampara — Documentação do projeto', lista, join(docs, 'Ampara-Documentacao.pdf'), { capa });
