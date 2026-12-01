@@ -112,6 +112,7 @@
 }
 
 .animal-card-media {
+    position: relative;
     width: 100%;
     height: clamp(165px, 14.5vw, 240px);
     overflow: hidden;
