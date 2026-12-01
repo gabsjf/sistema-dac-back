@@ -33,6 +33,8 @@ public sealed record AnimalListQuery
     public int? PageSize { get; init; }
 }
 
+public sealed record PublicSummaryResponse(int Available, int Adopted, int InTreatment, int TotalAnimals);
+
 public sealed record AnimalResponse(
     Guid Id,
     string Name,
@@ -114,6 +116,18 @@ public class AnimalService(IAnimalRepository animals, IUnitOfWork unitOfWork, IF
 
     public async Task<IReadOnlyList<AnimalResponse>> ListAvailableAsync(SpeciesEnum? species, CancellationToken cancellationToken = default) =>
         (await animals.ListAvailableAsync(species, cancellationToken)).Select(AnimalResponse.From).ToList();
+
+    public async Task<PublicSummaryResponse> GetSummaryAsync(CancellationToken cancellationToken = default)
+    {
+        var byStatus = await animals.CountByStatusAsync(cancellationToken);
+        int Count(AnimalStatusEnum status) => byStatus.TryGetValue(status, out var count) ? count : 0;
+
+        var available = Count(AnimalStatusEnum.Available);
+        var adopted = Count(AnimalStatusEnum.Adopted);
+        var inTreatment = Count(AnimalStatusEnum.InTreatment);
+
+        return new PublicSummaryResponse(available, adopted, inTreatment, available + adopted + inTreatment);
+    }
 
     public async Task<AnimalResponse> GetAvailableAsync(Guid id, CancellationToken cancellationToken = default)
     {

@@ -2,6 +2,13 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import {
+  formatarIdade,
+  imagemAnimalPublico,
+  rotuloEspeciePublico,
+  rotuloPorte,
+  rotuloSexo
+} from '../../core/rotulos';
 
 interface Animal {
   id: string;
@@ -62,61 +69,22 @@ export class PerfilAnimal implements OnInit {
   }
 
   imagemAnimal(animal: Animal): string {
-    if (animal.photoUrl) {
-      return animal.photoUrl;
-    }
-
-    const imagens: Record<string, string> = {
-      luna: '/assets/images/Luna-card.svg',
-      chico: '/assets/images/Chico-card.svg'
-    };
-
-    return imagens[animal.name.toLowerCase()] ??
-      '/assets/images/Nina-card.svg';
+    return imagemAnimalPublico(animal);
   }
 
   especie(animal: Animal): string {
-    const especies: Record<string, string> = {
-      Canine: 'Cachorro',
-      Feline: 'Gato'
-    };
-
-    return especies[animal.species] ?? animal.species;
+    return rotuloEspeciePublico(animal.species);
   }
 
   sexo(animal: Animal): string {
-    const sexos: Record<string, string> = {
-      Female: 'Fêmea',
-      Male: 'Macho'
-    };
-
-    return sexos[animal.sex] ?? animal.sex;
+    return rotuloSexo(animal.sex);
   }
 
   porte(animal: Animal): string {
-    const portes: Record<string, string> = {
-      Small: 'Pequeno',
-      Medium: 'Médio',
-      Large: 'Grande'
-    };
-
-    return portes[animal.size] ?? animal.size;
+    return rotuloPorte(animal.size);
   }
 
   idade(animal: Animal): string {
-    const meses = animal.approximateAgeMonths;
-
-    if (meses < 12) {
-      return `${meses} meses`;
-    }
-
-    const anos = Math.floor(meses / 12);
-    const restantes = meses % 12;
-
-    if (restantes === 0) {
-      return `${anos} ${anos === 1 ? 'ano' : 'anos'}`;
-    }
-
-    return `${anos} ${anos === 1 ? 'ano' : 'anos'} e ${restantes} meses`;
+    return formatarIdade(animal.approximateAgeMonths);
   }
 }

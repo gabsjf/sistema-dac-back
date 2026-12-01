@@ -14,6 +14,10 @@ public class PublicController(AnimalService animals) : ControllerBase
     public Task<IReadOnlyList<AnimalResponse>> List([FromQuery] SpeciesEnum? species, CancellationToken cancellationToken) =>
         animals.ListAvailableAsync(species, cancellationToken);
 
+    [HttpGet("summary")]
+    public Task<PublicSummaryResponse> Summary(CancellationToken cancellationToken) =>
+        animals.GetSummaryAsync(cancellationToken);
+
     [HttpGet("{id:guid}")]
     public Task<AnimalResponse> Get(Guid id, CancellationToken cancellationToken) => animals.GetAvailableAsync(id, cancellationToken);
 }

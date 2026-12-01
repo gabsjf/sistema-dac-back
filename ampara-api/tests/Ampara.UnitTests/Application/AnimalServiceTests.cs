@@ -119,4 +119,23 @@ public class AnimalServiceTests
 
         await Assert.ThrowsAsync<NotFoundException>(() => _service.GetAvailableAsync(animal.Id));
     }
+
+    [Fact]
+    public async Task GetSummaryAsync_CountsAnimalsByStatus()
+    {
+        _animals.CountByStatusAsync(Arg.Any<CancellationToken>())
+            .Returns(new Dictionary<AnimalStatusEnum, int>
+            {
+                [AnimalStatusEnum.Available] = 13,
+                [AnimalStatusEnum.Adopted] = 4,
+                [AnimalStatusEnum.InTreatment] = 3
+            });
+
+        var summary = await _service.GetSummaryAsync();
+
+        Assert.Equal(13, summary.Available);
+        Assert.Equal(4, summary.Adopted);
+        Assert.Equal(3, summary.InTreatment);
+        Assert.Equal(20, summary.TotalAnimals);
+    }
 }

@@ -1,8 +1,7 @@
-
-<div class="page-shell">
+<div class="page-shell landing-shell">
 
   <!-- CABEÇALHO -->
-  <header class="site-header">
+  <header class="site-header landing-header">
     <a routerLink="/" class="brand-link" aria-label="Patas do Bem - Página inicial">
       <span class="brand-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor">
@@ -20,8 +19,14 @@
       </span>
     </a>
 
-    <div class="header-actions">
+    <nav class="landing-nav" aria-label="Navegação da página inicial">
+      <a href="#animais">Animais</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sobre">Sobre a ONG</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
 
+    <div class="header-actions">
       @if (usuarioLogado(); as usuario) {
         <span class="user-chip" [title]="usuario.fullName">
           <span class="user-avatar" aria-hidden="true">
@@ -43,11 +48,7 @@
           </a>
         }
 
-        <button
-          type="button"
-          class="btn btn-soft"
-          (click)="sair()"
-        >
+        <button type="button" class="btn btn-soft" (click)="sair()">
           Sair
         </button>
       } @else {
@@ -59,16 +60,18 @@
           Entrar
         </a>
       }
-
     </div>
   </header>
 
   <main>
 
-    <!-- BANNER PRINCIPAL -->
-    <section class="hero-card" aria-labelledby="hero-title">
+    <!-- HERO LANDING -->
+    <section class="hero-card landing-hero" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="hero-eyebrow">ONG PATAS DO BEM</p>
+        <span class="hero-pill">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          ONG Patas do Bem · Adoção responsável
+        </span>
 
         <h1 id="hero-title" class="hero-title">
           Um lar muda tudo.<br>
@@ -76,79 +79,283 @@
         </h1>
 
         <p class="hero-description">
-          Conheça nossos animais e faça parte de uma rede de adoção
-          responsável, cuidado e novos começos.
+          Conheça cães e gatos resgatados e cuidados pela nossa equipe.
+          Cada adoção é acompanhada com responsabilidade, carinho e
+          transparência do primeiro contato até a chegada em casa.
         </p>
 
         <div class="hero-actions">
           <a href="#animais" class="btn btn-primary">
             Quero adotar
           </a>
+          <a href="#como-funciona" class="btn btn-soft">
+            Como funciona
+          </a>
         </div>
+
+        <ul class="hero-highlights" aria-label="Compromissos da ONG">
+          <li>
+            <span class="highlight-check" aria-hidden="true">✓</span>
+            Acompanhamento veterinário
+          </li>
+          <li>
+            <span class="highlight-check" aria-hidden="true">✓</span>
+            Solicitação 100% online
+          </li>
+          <li>
+            <span class="highlight-check" aria-hidden="true">✓</span>
+            Triagem responsável
+          </li>
+        </ul>
       </div>
 
-      <div class="hero-media">
-        <img
-          src="/assets/images/Luna.svg"
-          alt="Luna, cachorra aguardando adoção"
-        >
+      <div class="hero-media-wrap">
+        <div class="hero-media">
+          <img
+            src="/assets/images/Luna.svg"
+            alt="Luna, cachorra acolhida pela ONG aguardando adoção"
+          >
+        </div>
+
+        @if (!carregando() && !erro()) {
+          <div class="hero-floating-card">
+            <span class="hero-floating-number">{{ totalDisponiveis() }}</span>
+            <div>
+              <p class="hero-floating-title">amigos esperando um lar</p>
+              <p class="hero-floating-sub">Catálogo atualizado da ONG</p>
+            </div>
+          </div>
+        }
       </div>
     </section>
 
-    <!-- CATÁLOGO DE ANIMAIS -->
-    <section id="animais" class="catalog-section">
+    <!-- FAIXA DE IMPACTO -->
+    <section class="stats-banner landing-stats" aria-label="Indicadores da ONG">
+      <div class="stats-group">
+        <div class="stat-item">
+          <span class="stat-number">{{ carregando() ? '–' : totalDisponiveis() }}</span>
+          <span class="stat-label">Disponíveis para adoção</span>
+        </div>
 
-      <div class="catalog-header">
-        <h2 class="catalog-title">
-          Encontre um amigo para a vida.
-        </h2>
+        @if (totalAdotados() !== null) {
+          <div class="stat-item">
+            <span class="stat-number">{{ totalAdotados() }}</span>
+            <span class="stat-label">Adoções realizadas</span>
+          </div>
+        } @else {
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Acompanhamento da equipe</span>
+          </div>
+        }
 
-        <p class="catalog-subtitle">
-          Adoção é um compromisso com carinho, segurança e cuidado.
-        </p>
+        @if (totalEmTratamento() !== null) {
+          <div class="stat-item">
+            <span class="stat-number">{{ totalEmTratamento() }}</span>
+            <span class="stat-label">Em cuidados veterinários</span>
+          </div>
+        } @else {
+          <div class="stat-item">
+            <span class="stat-number">4 etapas</span>
+            <span class="stat-label">Da escolha ao novo lar</span>
+          </div>
+        }
       </div>
 
+      <p class="stats-tagline">
+        Cada adoção abre espaço para um novo resgate.
+      </p>
+    </section>
+
+    <!-- CATÁLOGO DE ANIMAIS -->
+    <section id="animais" class="catalog-section landing-section">
+      <div class="catalog-header-row">
+        <div class="catalog-header">
+          <p class="section-eyebrow">CATÁLOGO DE ADOÇÃO</p>
+          <h2 class="catalog-title">
+            Encontre um amigo para a vida.
+          </h2>
+          <p class="catalog-subtitle">
+            Explore os animais disponíveis e clique em um perfil para conhecer
+            seu histórico de cuidados e solicitar a adoção.
+          </p>
+        </div>
+
+        <div class="species-tabs" role="tablist" aria-label="Filtrar por espécie">
+          <button
+            type="button"
+            class="species-tab"
+            [class.is-active]="especieFiltro() === 'todas'"
+            (click)="selecionarEspecie('todas')"
+          >
+            Todos
+            <span class="tab-count">{{ contagemEspecies().todas }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="species-tab"
+            [class.is-active]="especieFiltro() === 'Canine'"
+            (click)="selecionarEspecie('Canine')"
+          >
+            Cachorros
+            <span class="tab-count">{{ contagemEspecies().Canine }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="species-tab"
+            [class.is-active]="especieFiltro() === 'Feline'"
+            (click)="selecionarEspecie('Feline')"
+          >
+            Gatos
+            <span class="tab-count">{{ contagemEspecies().Feline }}</span>
+          </button>
+
+          @if (contagemEspecies().Other > 0) {
+            <button
+              type="button"
+              class="species-tab"
+              [class.is-active]="especieFiltro() === 'Other'"
+              (click)="selecionarEspecie('Other')"
+            >
+              Outros
+              <span class="tab-count">{{ contagemEspecies().Other }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- BARRA DE FILTROS -->
+      <div class="catalog-filters" aria-label="Refinar busca de animais">
+        <div class="filter-search">
+          <label class="sr-only" for="busca-animal">Buscar animal por nome ou característica</label>
+          <svg class="filter-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            id="busca-animal"
+            type="search"
+            [value]="busca()"
+            (input)="atualizarBusca($any($event.target).value)"
+            placeholder="Buscar por nome ou temperamento..."
+          >
+        </div>
+
+        <div class="filter-selects">
+          <label class="filter-field">
+            <span>Porte</span>
+            <select [value]="porteFiltro()" (change)="selecionarPorte($any($event.target).value)">
+              <option value="todos">Todos os portes</option>
+              <option value="Small">Pequeno</option>
+              <option value="Medium">Médio</option>
+              <option value="Large">Grande</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Sexo</span>
+            <select [value]="sexoFiltro()" (change)="selecionarSexo($any($event.target).value)">
+              <option value="todos">Todos</option>
+              <option value="Female">Fêmea</option>
+              <option value="Male">Macho</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Idade</span>
+            <select [value]="idadeFiltro()" (change)="selecionarIdade($any($event.target).value)">
+              <option value="todas">Todas as idades</option>
+              <option value="filhote">Filhote (até 1 ano)</option>
+              <option value="adulto">Adulto (1 a 6 anos)</option>
+              <option value="senior">Sênior (6+ anos)</option>
+            </select>
+          </label>
+
+          @if (filtrosAtivos()) {
+            <button type="button" class="btn btn-soft filter-clear" (click)="limparFiltros()">
+              Limpar filtros
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (!carregando() && !erro()) {
+        <p class="catalog-result-info">
+          @if (filtrosAtivos()) {
+            Exibindo <strong>{{ animaisFiltrados().length }}</strong>
+            {{ animaisFiltrados().length === 1 ? 'resultado' : 'resultados' }}
+            de {{ animais().length }} animais disponíveis
+          } @else {
+            Mostrando <strong>{{ animaisVisiveis().length }}</strong> de
+            <strong>{{ animais().length }}</strong> animais disponíveis para adoção
+          }
+        </p>
+      }
+
       @if (carregando()) {
-        <p>Carregando animais disponíveis...</p>
+        <div class="animals-grid" aria-label="Carregando animais disponíveis">
+          @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+            <div class="animal-card skeleton-card" aria-hidden="true">
+              <div class="skeleton-media"></div>
+              <div class="skeleton-body">
+                <div class="skeleton-line is-title"></div>
+                <div class="skeleton-line is-meta"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line is-short"></div>
+                <div class="skeleton-btn"></div>
+              </div>
+            </div>
+          }
+        </div>
       } @else if (erro()) {
-        <p role="alert">{{ erro() }}</p>
+        <div class="catalog-feedback" role="alert">
+          <p>{{ erro() }}</p>
+          <button type="button" class="btn btn-primary" (click)="carregarDados()">
+            Tentar novamente
+          </button>
+        </div>
       } @else {
-
         <div class="animals-grid">
-
-          @for (animal of animais(); track animal.id) {
+          @for (animal of animaisVisiveis(); track animal.id) {
             <article class="animal-card">
-
               <div class="animal-card-media">
                 <img
                   [src]="imagemAnimal(animal)"
-                  [alt]="'Foto de ' + animal.name"
+                  [alt]="'Foto de ' + animal.name + ', ' + especie(animal).toLowerCase()"
                 >
+                <span class="card-species-badge">{{ especie(animal) }}</span>
+                <span class="card-status-badge">
+                  {{ animal.status === 'Available' ? 'Disponível' : animal.status }}
+                </span>
               </div>
 
               <div class="animal-card-body">
-
                 <div class="animal-card-top">
-                  <h3 class="animal-name">
-                    {{ animal.name }}
-                  </h3>
-
-                  <span class="animal-status">
-                    {{ animal.status === 'Available' ? 'Disponível' : animal.status }}
-                  </span>
+                  <h3 class="animal-name">{{ animal.name }}</h3>
+                  <span class="animal-age-chip">{{ idade(animal) }}</span>
                 </div>
 
                 <p class="animal-meta">
-                  {{ idade(animal) }} ·
-                  {{ sexo(animal) }} ·
-                  {{ porte(animal) }}
+                  {{ sexo(animal) }} · Porte {{ porte(animal).toLowerCase() }}
                 </p>
 
-                <p class="animal-meta">
-                  {{ especie(animal) }}
-                </p>
+                <div class="care-pills" aria-label="Cuidados realizados">
+                  @if (animal.isVaccinated) {
+                    <span class="care-pill">✓ Vacinado</span>
+                  }
+                  @if (animal.isNeutered) {
+                    <span class="care-pill">✓ Castrado</span>
+                  }
+                  @if (animal.isDewormed) {
+                    <span class="care-pill">✓ Vermifugado</span>
+                  }
+                </div>
 
-                <p>{{ animal.description }}</p>
+                <p class="animal-description">
+                  {{ animal.description || 'Animal dócil e acompanhado pela equipe da Patas do Bem.' }}
+                </p>
 
                 <a
                   [routerLink]="['/animais', animal.id]"
@@ -156,19 +363,218 @@
                 >
                   Conhecer {{ animal.name }}
                 </a>
-
               </div>
-
             </article>
           } @empty {
-            <p>Nenhum animal encontrado no momento.</p>
+            <div class="catalog-empty">
+              <h3>Nenhum animal encontrado com esses filtros.</h3>
+              <p>Tente ajustar a busca ou limpar os filtros para ver todos os pets disponíveis.</p>
+              @if (filtrosAtivos()) {
+                <button type="button" class="btn btn-primary" (click)="limparFiltros()">
+                  Ver todos os animais
+                </button>
+              }
+            </div>
           }
-
         </div>
-      }
 
+        @if (temMaisAnimais()) {
+          <div class="catalog-more">
+            <button type="button" class="btn btn-soft" (click)="mostrarMais()">
+              Mostrar mais animais ({{ restantes() }} restantes)
+            </button>
+            <button type="button" class="btn btn-primary" (click)="mostrarTodos()">
+              Ver catálogo completo ({{ animaisFiltrados().length }})
+            </button>
+          </div>
+        } @else if (!filtrosAtivos() && animaisFiltrados().length > 6) {
+          <div class="catalog-more">
+            <button type="button" class="btn btn-soft" (click)="recolherCatalogo()">
+              Mostrar menos
+            </button>
+          </div>
+        }
+      }
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="landing-section steps-section" aria-labelledby="como-funciona-titulo">
+      <div class="section-heading-center">
+        <p class="section-eyebrow">PROCESSO TRANSPARENTE</p>
+        <h2 id="como-funciona-titulo" class="section-title">
+          Como funciona a adoção
+        </h2>
+        <p class="section-subtitle">
+          Em quatro passos simples conectamos animais acolhidos a famílias preparadas para cuidar.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        @for (passo of passosAdocao; track passo.numero) {
+          <article class="step-card">
+            <span class="step-number">{{ passo.numero }}</span>
+            <h3 class="step-title">{{ passo.titulo }}</h3>
+            <p class="step-description">{{ passo.descricao }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- SOBRE A ONG -->
+    <section id="sobre" class="landing-section mission-section" aria-labelledby="sobre-titulo">
+      <div class="mission-media">
+        <img
+          src="/assets/images/Voluntaria-pet.svg"
+          alt="Voluntária da ONG Patas do Bem cuidando de um cachorro acolhido"
+        >
+      </div>
+
+      <div class="mission-content">
+        <p class="section-eyebrow">SOBRE A PATAS DO BEM</p>
+        <h2 id="sobre-titulo" class="section-title">
+          Cuidado antes, durante e depois de cada novo lar.
+        </h2>
+        <p class="mission-text">
+          Cada animal acolhido pela Patas do Bem passa por avaliação veterinária,
+          controle sanitário e socialização antes de entrar no catálogo de adoção.
+          Nosso objetivo não é apenas encontrar um lar rápido, mas construir um vínculo
+          seguro e duradouro.
+        </p>
+
+        <ul class="mission-list">
+          <li>
+            <span class="mission-bullet" aria-hidden="true">✓</span>
+            <span><strong>Protocolo de saúde completo:</strong> vacinação, vermifugação e castração acompanhadas pela equipe.</span>
+          </li>
+          <li>
+            <span class="mission-bullet" aria-hidden="true">✓</span>
+            <span><strong>Adoção orientada:</strong> analisamos moradia e rotina para indicar o perfil ideal para sua casa.</span>
+          </li>
+          <li>
+            <span class="mission-bullet" aria-hidden="true">✓</span>
+            <span><strong>Transparência total:</strong> histórico de solicitações e indicadores atualizados pelo sistema Ampara.</span>
+          </li>
+        </ul>
+
+        <div class="mission-actions">
+          <a href="#animais" class="btn btn-primary">Explorar catálogo</a>
+          @if (!usuarioLogado()) {
+            <a routerLink="/registrar" class="btn btn-soft">Criar conta de adotante</a>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRIAS DE NOVOS COMEÇOS -->
+    <section class="landing-section stories-section" aria-labelledby="historias-titulo">
+      <div class="section-heading-row">
+        <div>
+          <p class="section-eyebrow">FINAIS FELIZES</p>
+          <h2 id="historias-titulo" class="section-title">
+            Histórias que já começaram por aqui
+          </h2>
+        </div>
+        <p class="section-subtitle">
+          Famílias que adotaram pela plataforma e hoje compartilham a rotina com seus companheiros.
+        </p>
+      </div>
+
+      <div class="stories-grid">
+        @for (historia of historias; track historia.pet) {
+          <article class="story-card">
+            <div class="story-head">
+              <img [src]="historia.imagem" [alt]="historia.pet + ' adotado'">
+              <div>
+                <h3 class="story-pet">{{ historia.pet }}</h3>
+                <p class="story-meta">{{ historia.tutor }} · {{ historia.cidade }}</p>
+              </div>
+            </div>
+            <blockquote class="story-quote">
+              “{{ historia.depoimento }}”
+            </blockquote>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- PERGUNTAS FREQUENTES -->
+    <section id="duvidas" class="landing-section faq-section" aria-labelledby="faq-titulo">
+      <div class="faq-intro">
+        <p class="section-eyebrow">TIRE SUAS DÚVIDAS</p>
+        <h2 id="faq-titulo" class="section-title">
+          Perguntas frequentes sobre adoção
+        </h2>
+        <p class="section-subtitle">
+          Separamos as principais orientações para quem está dando o primeiro passo.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        @for (item of perguntasFaq; track item.pergunta; let i = $index) {
+          <article class="faq-item" [class.is-open]="faqAberta() === i">
+            <button
+              type="button"
+              class="faq-trigger"
+              [attr.aria-expanded]="faqAberta() === i"
+              (click)="alternarFaq(i)"
+            >
+              <span>{{ item.pergunta }}</span>
+              <span class="faq-icon" aria-hidden="true">{{ faqAberta() === i ? '−' : '+' }}</span>
+            </button>
+
+            @if (faqAberta() === i) {
+              <div class="faq-answer">
+                <p>{{ item.resposta }}</p>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-banner" aria-labelledby="cta-titulo">
+      <div>
+        <p class="section-eyebrow">PRÓXIMO PASSO</p>
+        <h2 id="cta-titulo" class="cta-title">
+          Pronto para transformar uma vida hoje?
+        </h2>
+        <p class="cta-text">
+          Crie sua conta gratuita para enviar solicitações e acompanhar cada etapa junto à ONG Patas do Bem.
+        </p>
+      </div>
+
+      <div class="cta-actions">
+        <a href="#animais" class="btn btn-primary">Ver animais disponíveis</a>
+        @if (usuarioLogado()) {
+          <a
+            [routerLink]="ehEquipe() ? '/admin/visao-geral' : '/minhas-solicitacoes'"
+            class="btn btn-soft"
+          >
+            {{ ehEquipe() ? 'Ir para o painel' : 'Minhas solicitações' }}
+          </a>
+        } @else {
+          <a routerLink="/registrar" class="btn btn-soft">Cadastrar como adotante</a>
+        }
+      </div>
     </section>
 
   </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer landing-footer">
+    <div>
+      <strong>Patas do Bem</strong> · Sistema Ampara de Adoção Responsável
+    </div>
+    <div class="footer-links">
+      <a href="#animais">Catálogo</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sobre">Sobre a ONG</a>
+      <a href="#duvidas">Dúvidas</a>
+    </div>
+    <div class="footer-right">
+      Cuidado, respeito e novos começos.
+    </div>
+  </footer>
 
 </div>
