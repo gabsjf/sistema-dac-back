@@ -2,6 +2,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
+import { imagemAnimalPublico } from '../../core/rotulos';
 
 interface Animal {
   id: string;
@@ -68,18 +69,7 @@ export class MinhasSolicitacoes implements OnInit {
   }
 
   imagemAnimal(animal: Animal): string {
-    if (animal.photoUrl) {
-      return animal.photoUrl;
-    }
-
-    const imagens: Record<string, string> = {
-      luna: '/assets/images/Luna-card.svg',
-      chico: '/assets/images/Chico-card.svg',
-      mel: '/assets/images/Nina-card.svg'
-    };
-
-    return imagens[animal.name.toLowerCase()] ??
-      '/assets/images/Nina-card.svg';
+    return imagemAnimalPublico(animal);
   }
 
   dataFormatada(data: string): string {
