@@ -38,6 +38,11 @@ export const routes: Routes = [
       import('./pages/cadastro/cadastro').then(m => m.Cadastro)
   },
   {
+    path: 'animais',
+    loadComponent: () =>
+      import('./pages/catalogo/catalogo').then(m => m.Catalogo)
+  },
+  {
     path: 'minhas-solicitacoes',
     loadComponent: () =>
       import('./pages/minhas-solicitacoes/minhas-solicitacoes').then(

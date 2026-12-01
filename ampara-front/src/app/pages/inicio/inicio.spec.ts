@@ -49,66 +49,6 @@ const ANIMAIS_MOCK = [
     isDewormed: true,
     photoUrl: null,
     status: 'Available'
-  },
-  {
-    id: '4',
-    name: 'Belinha',
-    species: 'Canine',
-    sex: 'Female',
-    size: 'Small',
-    approximateAgeMonths: 84,
-    intakeDate: '2026-10-20',
-    description: 'Senhorinha doce.',
-    isVaccinated: true,
-    isNeutered: true,
-    isDewormed: true,
-    photoUrl: null,
-    status: 'Available'
-  },
-  {
-    id: '5',
-    name: 'Simba',
-    species: 'Feline',
-    sex: 'Male',
-    size: 'Small',
-    approximateAgeMonths: 6,
-    intakeDate: '2026-10-22',
-    description: 'Filhote curioso.',
-    isVaccinated: true,
-    isNeutered: false,
-    isDewormed: true,
-    photoUrl: null,
-    status: 'Available'
-  },
-  {
-    id: '6',
-    name: 'Zeca',
-    species: 'Canine',
-    sex: 'Male',
-    size: 'Large',
-    approximateAgeMonths: 42,
-    intakeDate: '2026-11-05',
-    description: 'Protetor e dócil.',
-    isVaccinated: true,
-    isNeutered: true,
-    isDewormed: true,
-    photoUrl: null,
-    status: 'Available'
-  },
-  {
-    id: '7',
-    name: 'Pandora',
-    species: 'Feline',
-    sex: 'Female',
-    size: 'Small',
-    approximateAgeMonths: 10,
-    intakeDate: '2026-11-08',
-    description: 'Muito esperta.',
-    isVaccinated: true,
-    isNeutered: true,
-    isDewormed: true,
-    photoUrl: null,
-    status: 'Available'
   }
 ];
 
@@ -146,35 +86,13 @@ describe('Inicio', () => {
     return fixture;
   }
 
-  it('renderiza a landing page com catálogo limitado inicialmente a 6 animais e botão para expandir', () => {
+  it('carrega o total de animais disponíveis e até 3 em destaque', () => {
     const fixture = criarComponente();
     const componente = fixture.componentInstance;
 
-    expect(componente.animaisVisiveis().length).toBe(6);
-    expect(componente.temMaisAnimais()).toBe(true);
     expect(componente.totalDisponiveis()).toBe(13);
-
-    componente.mostrarTodos();
-    expect(componente.animaisVisiveis().length).toBe(7);
-    expect(componente.temMaisAnimais()).toBe(false);
-  });
-
-  it('filtra por espécie, faixa etária e busca textual', () => {
-    const fixture = criarComponente();
-    const componente = fixture.componentInstance;
-
-    componente.selecionarEspecie('Feline');
-    expect(componente.animaisFiltrados().map(a => a.name)).toEqual(['Frajola', 'Simba', 'Pandora']);
-
-    componente.selecionarIdade('filhote');
-    expect(componente.animaisFiltrados().map(a => a.name)).toEqual(['Simba', 'Pandora']);
-
-    componente.atualizarBusca('curioso');
-    expect(componente.animaisFiltrados().map(a => a.name)).toEqual(['Simba']);
-
-    componente.limparFiltros();
-    expect(componente.filtrosAtivos()).toBe(false);
-    expect(componente.animaisVisiveis().length).toBe(6);
+    expect(componente.destaques().length).toBe(3);
+    expect(componente.destaques().map(a => a.name)).toEqual(['Luna', 'Amora', 'Frajola']);
   });
 
   it('alterna perguntas do FAQ e retorna imagem específica por nome/espécie', () => {

@@ -1,0 +1,309 @@
+<div class="page-shell landing-shell">
+
+  <!-- CABEÇALHO -->
+  <header class="site-header landing-header">
+    <a routerLink="/" class="brand-link" aria-label="Patas do Bem - Página inicial">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="7.5" cy="9.5" r="1.9"/>
+          <circle cx="11.2" cy="6.8" r="1.9"/>
+          <circle cx="15.3" cy="7.6" r="1.8"/>
+          <circle cx="17.8" cy="11.2" r="1.7"/>
+          <path d="M12.2 11.4c-2.6 0-4.9 1.8-5.3 4.3-.3 1.7.9 3.1 2.6 3.1 1 0 1.8-.4 2.7-.4.9 0 1.7.4 2.7.4 1.7 0 2.9-1.4 2.6-3.1-.4-2.5-2.7-4.3-4.3-4.3z"/>
+        </svg>
+      </span>
+
+      <span class="brand-text">
+        <span class="brand-title">Patas do Bem</span>
+        <span class="brand-subtitle">PROTEÇÃO ANIMAL</span>
+      </span>
+    </a>
+
+    <nav class="landing-nav" aria-label="Navegação principal">
+      <a routerLink="/animais" class="is-active">Animais</a>
+      <a [routerLink]="['/']" fragment="como-funciona">Como funciona</a>
+      <a [routerLink]="['/']" fragment="sobre">Sobre a ONG</a>
+      <a [routerLink]="['/']" fragment="duvidas">Dúvidas</a>
+    </nav>
+
+    <div class="header-actions">
+      @if (usuarioLogado(); as usuario) {
+        <span class="user-chip" [title]="usuario.fullName">
+          <span class="user-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="3.6"/>
+              <path d="M4.5 20c.6-3.6 3.7-5.6 7.5-5.6s6.9 2 7.5 5.6"/>
+            </svg>
+          </span>
+          <span class="user-name">{{ usuario.fullName }}</span>
+        </span>
+
+        @if (ehEquipe()) {
+          <a routerLink="/admin/visao-geral" class="btn btn-soft">
+            Painel de gestão
+          </a>
+        } @else {
+          <a routerLink="/minhas-solicitacoes" class="btn btn-soft">
+            Minhas solicitações
+          </a>
+        }
+
+        <button type="button" class="btn btn-soft" (click)="sair()">
+          Sair
+        </button>
+      } @else {
+        <a routerLink="/registrar" class="btn btn-soft">
+          Registrar-se
+        </a>
+
+        <a routerLink="/entrar" class="btn btn-header-primary">
+          Entrar
+        </a>
+      }
+    </div>
+  </header>
+
+  <main>
+
+    <!-- CATÁLOGO DE ANIMAIS -->
+    <section class="catalog-section">
+      <div class="catalog-header-row">
+        <div class="catalog-header">
+          <p class="section-eyebrow">CATÁLOGO DE ADOÇÃO</p>
+          <h1 class="catalog-title">
+            Encontre um amigo para a vida.
+          </h1>
+          <p class="catalog-subtitle">
+            Explore os animais disponíveis e clique em um perfil para conhecer
+            seu histórico de cuidados e solicitar a adoção.
+          </p>
+        </div>
+
+        <div class="species-tabs" role="tablist" aria-label="Filtrar por espécie">
+          <button
+            type="button"
+            class="species-tab"
+            [class.is-active]="especieFiltro() === 'todas'"
+            (click)="selecionarEspecie('todas')"
+          >
+            Todos
+            <span class="tab-count">{{ contagemEspecies().todas }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="species-tab"
+            [class.is-active]="especieFiltro() === 'Canine'"
+            (click)="selecionarEspecie('Canine')"
+          >
+            Cachorros
+            <span class="tab-count">{{ contagemEspecies().Canine }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="species-tab"
+            [class.is-active]="especieFiltro() === 'Feline'"
+            (click)="selecionarEspecie('Feline')"
+          >
+            Gatos
+            <span class="tab-count">{{ contagemEspecies().Feline }}</span>
+          </button>
+
+          @if (contagemEspecies().Other > 0) {
+            <button
+              type="button"
+              class="species-tab"
+              [class.is-active]="especieFiltro() === 'Other'"
+              (click)="selecionarEspecie('Other')"
+            >
+              Outros
+              <span class="tab-count">{{ contagemEspecies().Other }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- BARRA DE FILTROS -->
+      <div class="catalog-filters" aria-label="Refinar busca de animais">
+        <div class="filter-search">
+          <label class="sr-only" for="busca-animal">Buscar animal por nome ou característica</label>
+          <svg class="filter-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            id="busca-animal"
+            type="search"
+            [value]="busca()"
+            (input)="atualizarBusca($any($event.target).value)"
+            placeholder="Buscar por nome ou temperamento..."
+          >
+        </div>
+
+        <div class="filter-selects">
+          <label class="filter-field">
+            <span>Porte</span>
+            <select [value]="porteFiltro()" (change)="selecionarPorte($any($event.target).value)">
+              <option value="todos">Todos os portes</option>
+              <option value="Small">Pequeno</option>
+              <option value="Medium">Médio</option>
+              <option value="Large">Grande</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Sexo</span>
+            <select [value]="sexoFiltro()" (change)="selecionarSexo($any($event.target).value)">
+              <option value="todos">Todos</option>
+              <option value="Female">Fêmea</option>
+              <option value="Male">Macho</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Idade</span>
+            <select [value]="idadeFiltro()" (change)="selecionarIdade($any($event.target).value)">
+              <option value="todas">Todas as idades</option>
+              <option value="filhote">Filhote (até 1 ano)</option>
+              <option value="adulto">Adulto (1 a 6 anos)</option>
+              <option value="senior">Sênior (6+ anos)</option>
+            </select>
+          </label>
+
+          @if (filtrosAtivos()) {
+            <button type="button" class="btn btn-soft filter-clear" (click)="limparFiltros()">
+              Limpar filtros
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (!carregando() && !erro()) {
+        <p class="catalog-result-info">
+          @if (filtrosAtivos()) {
+            Exibindo <strong>{{ animaisFiltrados().length }}</strong>
+            {{ animaisFiltrados().length === 1 ? 'resultado' : 'resultados' }}
+            de {{ animais().length }} animais disponíveis
+          } @else {
+            Mostrando <strong>{{ animaisVisiveis().length }}</strong> de
+            <strong>{{ animais().length }}</strong> animais disponíveis para adoção
+          }
+        </p>
+      }
+
+      @if (carregando()) {
+        <div class="animals-grid" aria-label="Carregando animais disponíveis">
+          @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+            <div class="animal-card skeleton-card" aria-hidden="true">
+              <div class="skeleton-media"></div>
+              <div class="skeleton-body">
+                <div class="skeleton-line is-title"></div>
+                <div class="skeleton-line is-meta"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line is-short"></div>
+                <div class="skeleton-btn"></div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else if (erro()) {
+        <div class="catalog-feedback" role="alert">
+          <p>{{ erro() }}</p>
+          <button type="button" class="btn btn-primary" (click)="carregarDados()">
+            Tentar novamente
+          </button>
+        </div>
+      } @else {
+        <div class="animals-grid">
+          @for (animal of animaisVisiveis(); track animal.id) {
+            <article class="animal-card">
+              <div class="animal-card-media">
+                <img
+                  [src]="imagemAnimal(animal)"
+                  [alt]="'Foto de ' + animal.name + ', ' + especie(animal).toLowerCase()"
+                >
+                <span class="card-species-badge">{{ especie(animal) }}</span>
+                <span class="card-status-badge">
+                  {{ animal.status === 'Available' ? 'Disponível' : animal.status }}
+                </span>
+              </div>
+
+              <div class="animal-card-body">
+                <div class="animal-card-top">
+                  <h3 class="animal-name">{{ animal.name }}</h3>
+                  <span class="animal-age-chip">{{ idade(animal) }}</span>
+                </div>
+
+                <p class="animal-meta">
+                  {{ sexo(animal) }} · Porte {{ porte(animal).toLowerCase() }}
+                </p>
+
+                <div class="care-pills" aria-label="Cuidados realizados">
+                  @if (animal.isVaccinated) {
+                    <span class="care-pill">✓ Vacinado</span>
+                  }
+                  @if (animal.isNeutered) {
+                    <span class="care-pill">✓ Castrado</span>
+                  }
+                  @if (animal.isDewormed) {
+                    <span class="care-pill">✓ Vermifugado</span>
+                  }
+                </div>
+
+                <p class="animal-description">
+                  {{ animal.description || 'Animal dócil e acompanhado pela equipe da Patas do Bem.' }}
+                </p>
+
+                <a
+                  [routerLink]="['/animais', animal.id]"
+                  class="btn btn-primary"
+                >
+                  Conhecer {{ animal.name }}
+                </a>
+              </div>
+            </article>
+          } @empty {
+            <div class="catalog-empty">
+              <h3>Nenhum animal encontrado com esses filtros.</h3>
+              <p>Tente ajustar a busca ou limpar os filtros para ver todos os pets disponíveis.</p>
+              @if (filtrosAtivos()) {
+                <button type="button" class="btn btn-primary" (click)="limparFiltros()">
+                  Ver todos os animais
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        @if (temMaisAnimais()) {
+          <div class="catalog-more">
+            <button type="button" class="btn btn-soft" (click)="mostrarMais()">
+              Mostrar mais animais ({{ restantes() }} restantes)
+            </button>
+            <button type="button" class="btn btn-primary" (click)="mostrarTodos()">
+              Ver todos ({{ animaisFiltrados().length }})
+            </button>
+          </div>
+        }
+      }
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer landing-footer">
+    <div>
+      <strong>Patas do Bem</strong> · Sistema Ampara de Adoção Responsável
+    </div>
+    <div class="footer-links">
+      <a routerLink="/">Página inicial</a>
+      <a [routerLink]="['/']" fragment="sobre">Sobre a ONG</a>
+      <a [routerLink]="['/']" fragment="duvidas">Dúvidas</a>
+    </div>
+    <div class="footer-right">
+      Cuidado, respeito e novos começos.
+    </div>
+  </footer>
+
+</div>

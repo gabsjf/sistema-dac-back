@@ -59,8 +59,7 @@ interface PerguntaFaq {
   resposta: string;
 }
 
-const LIMITE_INICIAL = 6;
-const INCREMENTO_EXIBICAO = 6;
+const LIMITE_DESTAQUES = 3;
 
 @Component({
   selector: 'app-inicio',
@@ -77,14 +76,6 @@ export class Inicio implements OnInit {
   readonly carregando = signal(true);
   readonly erro = signal('');
 
-  // Filtros do catálogo
-  readonly busca = signal('');
-  readonly especieFiltro = signal<string>('todas');
-  readonly porteFiltro = signal<string>('todos');
-  readonly sexoFiltro = signal<string>('todos');
-  readonly idadeFiltro = signal<string>('todas');
-  readonly limiteExibicao = signal(LIMITE_INICIAL);
-
   // FAQ interativo
   readonly faqAberta = signal<number | null>(0);
 
@@ -95,96 +86,10 @@ export class Inicio implements OnInit {
     return papel === 'Admin' || papel === 'SuperAdmin';
   });
 
-  readonly contagemEspecies = computed(() => {
-    const lista = this.animais();
-    return {
-      todas: lista.length,
-      Canine: lista.filter(a => a.species === 'Canine').length,
-      Feline: lista.filter(a => a.species === 'Feline').length,
-      Other: lista.filter(a => a.species === 'Other').length
-    };
-  });
-
-  readonly filtrosAtivos = computed(() =>
-    this.busca().trim().length > 0 ||
-    this.especieFiltro() !== 'todas' ||
-    this.porteFiltro() !== 'todos' ||
-    this.sexoFiltro() !== 'todos' ||
-    this.idadeFiltro() !== 'todas'
-  );
-
-  readonly animaisFiltrados = computed(() => {
-    const termo = this.busca().trim().toLowerCase();
-    const especie = this.especieFiltro();
-    const porte = this.porteFiltro();
-    const sexo = this.sexoFiltro();
-    const faixaEtaria = this.idadeFiltro();
-
-    return this.animais().filter(animal => {
-      if (especie !== 'todas' && animal.species !== especie) {
-        return false;
-      }
-
-      if (porte !== 'todos' && animal.size !== porte) {
-        return false;
-      }
-
-      if (sexo !== 'todos' && animal.sex !== sexo) {
-        return false;
-      }
-
-      if (faixaEtaria === 'filhote' && animal.approximateAgeMonths > 12) {
-        return false;
-      }
-
-      if (
-        faixaEtaria === 'adulto' &&
-        (animal.approximateAgeMonths <= 12 || animal.approximateAgeMonths >= 72)
-      ) {
-        return false;
-      }
-
-      if (faixaEtaria === 'senior' && animal.approximateAgeMonths < 72) {
-        return false;
-      }
-
-      if (termo) {
-        const texto = `${animal.name} ${animal.description ?? ''}`.toLowerCase();
-        if (!texto.includes(termo)) {
-          return false;
-        }
-      }
-
-      return true;
-    });
-  });
-
-  readonly animaisVisiveis = computed(() => {
-    const filtrados = this.animaisFiltrados();
-    if (this.filtrosAtivos()) {
-      return filtrados;
-    }
-    return filtrados.slice(0, this.limiteExibicao());
-  });
-
-  readonly temMaisAnimais = computed(() =>
-    !this.filtrosAtivos() && this.animaisFiltrados().length > this.limiteExibicao()
-  );
-
-  readonly restantes = computed(() =>
-    Math.max(0, this.animaisFiltrados().length - this.limiteExibicao())
-  );
+  readonly destaques = computed(() => this.animais().slice(0, LIMITE_DESTAQUES));
 
   readonly totalDisponiveis = computed(() =>
     this.resumo()?.available ?? this.animais().length
-  );
-
-  readonly totalAdotados = computed(() =>
-    this.resumo()?.adopted ?? null
-  );
-
-  readonly totalEmTratamento = computed(() =>
-    this.resumo()?.inTreatment ?? null
   );
 
   readonly passosAdocao: PassoAdocao[] = [
@@ -289,47 +194,6 @@ export class Inicio implements OnInit {
         // Mantém fallback baseado apenas no catálogo carregado.
       }
     });
-  }
-
-  atualizarBusca(valor: string): void {
-    this.busca.set(valor);
-  }
-
-  selecionarEspecie(especie: string): void {
-    this.especieFiltro.set(especie);
-  }
-
-  selecionarPorte(porte: string): void {
-    this.porteFiltro.set(porte);
-  }
-
-  selecionarSexo(sexo: string): void {
-    this.sexoFiltro.set(sexo);
-  }
-
-  selecionarIdade(faixa: string): void {
-    this.idadeFiltro.set(faixa);
-  }
-
-  limparFiltros(): void {
-    this.busca.set('');
-    this.especieFiltro.set('todas');
-    this.porteFiltro.set('todos');
-    this.sexoFiltro.set('todos');
-    this.idadeFiltro.set('todas');
-    this.limiteExibicao.set(LIMITE_INICIAL);
-  }
-
-  mostrarMais(): void {
-    this.limiteExibicao.update(atual => atual + INCREMENTO_EXIBICAO);
-  }
-
-  mostrarTodos(): void {
-    this.limiteExibicao.set(this.animaisFiltrados().length);
-  }
-
-  recolherCatalogo(): void {
-    this.limiteExibicao.set(LIMITE_INICIAL);
   }
 
   alternarFaq(indice: number): void {

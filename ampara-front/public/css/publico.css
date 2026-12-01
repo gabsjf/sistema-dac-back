@@ -160,6 +160,10 @@
     margin-bottom: 16px;
 }
 
+.animal-card-body .animal-meta {
+    margin-bottom: 10px;
+}
+
 .animal-card-body .btn {
     margin-top: auto;
     width: 100%;
@@ -167,45 +171,110 @@
     font-size: 12.5px;
 }
 
-/* Faixa de Estatísticas */
-.stats-banner {
-    background-color: var(--bg-stats);
-    border-radius: var(--radius-md);
-    padding: 20px 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-}
-
-.stats-group {
-    display: flex;
-    align-items: center;
-    gap: 56px;
-}
-
-.stat-item {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-}
-
-.stat-number {
-    font-size: 24px;
+/* Selo de espécie/status e metadados usados nos cartões de animal (home e catálogo) */
+.card-species-badge,
+.card-status-badge {
+    position: absolute;
+    top: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
     font-weight: 700;
-    color: var(--text-primary);
-    letter-spacing: -0.02em;
+    backdrop-filter: blur(6px);
 }
 
-.stat-label {
-    font-size: 13px;
+.card-species-badge { left: 12px; background: rgba(255, 255, 255, 0.92); color: var(--text-primary); }
+.card-status-badge { right: 12px; background: rgba(234, 243, 240, 0.94); color: var(--brand-primary); }
+
+.animal-age-chip {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-primary);
+    background: var(--brand-primary-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.care-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.care-pill { font-size: 11px; font-weight: 600; color: #295A4B; background: #EDF5F1; padding: 3px 8px; border-radius: 6px; }
+
+.animal-description {
+    font-size: 13.5px;
+    line-height: 1.5;
     color: var(--text-secondary);
+    margin-bottom: 18px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-.stats-tagline {
-    font-size: 14px;
+.skeleton-card { pointer-events: none; }
+.skeleton-media { height: clamp(165px, 14.5vw, 240px); background: #ebf1eb; }
+.skeleton-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+.skeleton-line { height: 12px; border-radius: 6px; background: #edf2ec; }
+.skeleton-line.is-title { width: 55%; height: 18px; }
+.skeleton-line.is-meta { width: 70%; }
+.skeleton-line.is-short { width: 80%; }
+.skeleton-btn { margin-top: 8px; height: 38px; border-radius: var(--radius-sm); background: #e5ede9; }
+
+/* Títulos de seção reutilizados pela home institucional e pelo catálogo */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.section-eyebrow {
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: clamp(22px, 1.9vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.section-subtitle { font-size: 14.5px; color: var(--text-secondary); line-height: 1.55; max-width: 540px; }
+.section-heading-center { text-align: center; max-width: 600px; margin: 0 auto 28px; }
+.section-heading-center .section-subtitle { margin: 0 auto; }
+
+.section-heading-row,
+.catalog-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.catalog-header-row .catalog-header { margin-bottom: 0; }
+
+/* Cabeçalho com navegação, compartilhado pela home institucional e pelo catálogo */
+.landing-header { flex-wrap: wrap; }
+.landing-nav { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); }
+.landing-nav a { font-size: 13.5px; font-weight: 600; color: var(--text-secondary); padding: 6px 2px; transition: color 0.18s ease; }
+.landing-nav a:hover,
+.landing-nav a.is-active,
+.footer-links a:hover { color: var(--brand-primary); }
+.landing-footer { border-top: 1px solid var(--border-subtle); margin-top: 40px; padding-top: 20px; }
+.footer-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+@media (max-width: 820px) {
+    .landing-nav { order: 3; width: 100%; padding-top: 4px; border-top: 1px solid var(--border-subtle); }
 }
 
 /* =========================================================
@@ -365,16 +434,6 @@
 
     .animals-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .stats-banner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .stats-group {
-        flex-wrap: wrap;
-        gap: 24px;
     }
 }
 

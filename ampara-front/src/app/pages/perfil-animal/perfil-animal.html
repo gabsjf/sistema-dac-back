@@ -21,7 +21,7 @@
     </a>
 
     <div class="header-actions">
-      <a routerLink="/" class="btn btn-soft">Voltar aos animais</a>
+      <a routerLink="/animais" class="btn btn-soft">Voltar aos animais</a>
     </div>
   </header>
 
@@ -32,13 +32,13 @@
     } @else if (erro()) {
       <section class="profile-info-card">
         <p role="alert">{{ erro() }}</p>
-        <a routerLink="/" class="btn btn-primary">Voltar aos animais</a>
+        <a routerLink="/animais" class="btn btn-primary">Voltar aos animais</a>
       </section>
     } @else if (animal(); as pet) {
 
       <!-- NAVEGAÇÃO -->
       <div class="back-nav">
-        <a routerLink="/" class="back-link">← Voltar aos animais</a>
+        <a routerLink="/animais" class="back-link">← Voltar aos animais</a>
       </div>
 
       <!-- PERFIL PRINCIPAL -->

@@ -65,7 +65,7 @@ export class Login {
         ) {
           this.router.navigateByUrl('/admin/visao-geral');
         } else {
-          this.router.navigateByUrl('/');
+          this.router.navigateByUrl('/animais');
         }
       },
       error: (erro: HttpErrorResponse) => {
